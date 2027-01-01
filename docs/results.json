@@ -1,0 +1,205 @@
+{
+  "split": "2011-01-01",
+  "train_rows": 17410,
+  "test_rows": 22100,
+  "test_snapshots": 9,
+  "mean_churn_rate": 0.4665,
+  "top_fraction": 0.1,
+  "rule_recency": {
+    "auc": 0.6621,
+    "precision_at_10pct": 0.683
+  },
+  "logistic": {
+    "auc": 0.7539,
+    "precision_at_10pct": 0.779
+  },
+  "boosting": {
+    "auc": 0.7163,
+    "precision_at_10pct": 0.7186
+  },
+  "mean_value_share_in_top_10pct": 0.0592,
+  "mean_loss_share_in_top_10pct": 0.3044,
+  "mean_loss_precision_at_10pct": 0.4113,
+  "per_snapshot": [
+    {
+      "value_share_in_top_10pct": 0.0586,
+      "loss_share_in_top_10pct": 0.2592,
+      "loss_precision_at_10pct": 0.4563,
+      "snapshot": "2011-01-01",
+      "customers": 2635,
+      "churn_rate": 0.5488,
+      "rule_recency": {
+        "auc": 0.6623,
+        "precision_at_10pct": 0.7909
+      },
+      "logistic": {
+        "auc": 0.7414,
+        "precision_at_10pct": 0.8327
+      },
+      "boosting": {
+        "auc": 0.7854,
+        "precision_at_10pct": 0.8897
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0556,
+      "loss_share_in_top_10pct": 0.3046,
+      "loss_precision_at_10pct": 0.4444,
+      "snapshot": "2011-02-01",
+      "customers": 2617,
+      "churn_rate": 0.5365,
+      "rule_recency": {
+        "auc": 0.6614,
+        "precision_at_10pct": 0.7165
+      },
+      "logistic": {
+        "auc": 0.7429,
+        "precision_at_10pct": 0.8161
+      },
+      "boosting": {
+        "auc": 0.7214,
+        "precision_at_10pct": 0.7663
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0595,
+      "loss_share_in_top_10pct": 0.3086,
+      "loss_precision_at_10pct": 0.4131,
+      "snapshot": "2011-03-01",
+      "customers": 2591,
+      "churn_rate": 0.5044,
+      "rule_recency": {
+        "auc": 0.6829,
+        "precision_at_10pct": 0.6873
+      },
+      "logistic": {
+        "auc": 0.7597,
+        "precision_at_10pct": 0.8147
+      },
+      "boosting": {
+        "auc": 0.6984,
+        "precision_at_10pct": 0.6834
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0568,
+      "loss_share_in_top_10pct": 0.3141,
+      "loss_precision_at_10pct": 0.4134,
+      "snapshot": "2011-04-01",
+      "customers": 2547,
+      "churn_rate": 0.4916,
+      "rule_recency": {
+        "auc": 0.6813,
+        "precision_at_10pct": 0.7283
+      },
+      "logistic": {
+        "auc": 0.7641,
+        "precision_at_10pct": 0.7992
+      },
+      "boosting": {
+        "auc": 0.6985,
+        "precision_at_10pct": 0.6929
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0599,
+      "loss_share_in_top_10pct": 0.3239,
+      "loss_precision_at_10pct": 0.3918,
+      "snapshot": "2011-05-01",
+      "customers": 2456,
+      "churn_rate": 0.4605,
+      "rule_recency": {
+        "auc": 0.6829,
+        "precision_at_10pct": 0.7061
+      },
+      "logistic": {
+        "auc": 0.7655,
+        "precision_at_10pct": 0.7959
+      },
+      "boosting": {
+        "auc": 0.6994,
+        "precision_at_10pct": 0.6898
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0534,
+      "loss_share_in_top_10pct": 0.3139,
+      "loss_precision_at_10pct": 0.4196,
+      "snapshot": "2011-06-01",
+      "customers": 2245,
+      "churn_rate": 0.4526,
+      "rule_recency": {
+        "auc": 0.6476,
+        "precision_at_10pct": 0.6652
+      },
+      "logistic": {
+        "auc": 0.7648,
+        "precision_at_10pct": 0.7768
+      },
+      "boosting": {
+        "auc": 0.7197,
+        "precision_at_10pct": 0.7411
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0617,
+      "loss_share_in_top_10pct": 0.3281,
+      "loss_precision_at_10pct": 0.4342,
+      "snapshot": "2011-07-01",
+      "customers": 2285,
+      "churn_rate": 0.4346,
+      "rule_recency": {
+        "auc": 0.6454,
+        "precision_at_10pct": 0.6535
+      },
+      "logistic": {
+        "auc": 0.7626,
+        "precision_at_10pct": 0.7895
+      },
+      "boosting": {
+        "auc": 0.7152,
+        "precision_at_10pct": 0.7368
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0647,
+      "loss_share_in_top_10pct": 0.2918,
+      "loss_precision_at_10pct": 0.383,
+      "snapshot": "2011-08-01",
+      "customers": 2351,
+      "churn_rate": 0.3947,
+      "rule_recency": {
+        "auc": 0.6497,
+        "precision_at_10pct": 0.6468
+      },
+      "logistic": {
+        "auc": 0.7482,
+        "precision_at_10pct": 0.7362
+      },
+      "boosting": {
+        "auc": 0.7043,
+        "precision_at_10pct": 0.6809
+      }
+    },
+    {
+      "value_share_in_top_10pct": 0.0627,
+      "loss_share_in_top_10pct": 0.2956,
+      "loss_precision_at_10pct": 0.346,
+      "snapshot": "2011-09-01",
+      "customers": 2373,
+      "churn_rate": 0.3506,
+      "rule_recency": {
+        "auc": 0.6451,
+        "precision_at_10pct": 0.5527
+      },
+      "logistic": {
+        "auc": 0.7356,
+        "precision_at_10pct": 0.6498
+      },
+      "boosting": {
+        "auc": 0.7044,
+        "precision_at_10pct": 0.5865
+      }
+    }
+  ]
+}

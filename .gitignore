@@ -1,0 +1,7 @@
+data/raw/
+data/raw.xlsx
+data/orders.pkl
+data/snapshots.pkl
+__pycache__/
+*.pyc
+.pytest_cache/

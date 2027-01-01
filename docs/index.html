@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which customers stop buying?</title>
+<style>
+  :root { --ink:#15202b; --muted:#5b6672; --line:#d8dde3; --accent:#1a4f8a; --warn:#b3261e; --good:#1b6b3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#f7f8fa; }
+  main { max-width:900px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-0.01em; }
+  .by { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .by a { color:var(--accent); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 18px; }
+  .card h2 { font-size:17px; margin:0 0 12px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input { width:100%; padding:8px 10px; font-size:15px; border:1px solid var(--line); border-radius:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px 16px; }
+  .verdict { display:flex; align-items:baseline; gap:12px; margin:16px 0 8px; flex-wrap:wrap; }
+  .prob { font-size:34px; font-weight:600; }
+  .prob.high { color:var(--warn); }
+  .prob.low { color:var(--good); }
+  .note { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:right; padding:7px 6px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  code { background:#eef1f4; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin:28px 0 8px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which customers stop buying?</h1>
+  <div class="by">Built by Fahmy Waleed · <a href="https://www.linkedin.com/in/fahmy-waleed/">LinkedIn</a> · <a href="https://github.com/Fahm12">GitHub</a></div>
+
+  <div class="card">
+    <h2>The customer, at the snapshot date</h2>
+    <p class="note">These are the 12 numbers the model uses, all measured before the snapshot date. Change any of them and the score follows.</p>
+    <div class="grid">
+      <div><label for="recency_days">Days since their last order</label><input id="recency_days" type="number" value="45" min="0"></div>
+      <div><label for="tenure_days">Days between first and last order</label><input id="tenure_days" type="number" value="180" min="0"></div>
+      <div><label for="orders_total">Orders so far</label><input id="orders_total" type="number" value="6" min="2"></div>
+      <div><label for="lines_total">Order lines so far</label><input id="lines_total" type="number" value="41" min="2"></div>
+      <div><label for="spend_total">Total spent</label><input id="spend_total" type="number" value="2100" min="0"></div>
+      <div><label for="items">Different items bought</label><input id="items" type="number" value="28" min="1"></div>
+      <div><label for="avg_order_value">Average order value</label><input id="avg_order_value" type="number" value="350" min="0"></div>
+      <div><label for="items_per_order">Items per order</label><input id="items_per_order" type="number" value="4.7" step="0.1" min="0"></div>
+      <div><label for="orders_30d">Orders in the last 30 days</label><input id="orders_30d" type="number" value="1" min="0"></div>
+      <div><label for="orders_90d">Orders in the last 90 days</label><input id="orders_90d" type="number" value="3" min="0"></div>
+      <div><label for="orders_prior90d">Orders in the 90 days before that</label><input id="orders_prior90d" type="number" value="2" min="0"></div>
+      <div><label for="mean_gap_days">Average days between orders</label><input id="mean_gap_days" type="number" value="36" step="0.1" min="0"></div>
+    </div>
+    <div class="verdict">
+      <span id="prob" class="prob low">40%</span>
+      <span class="note" id="compare">chance of no order in the next 90 days</span>
+    </div>
+    <div class="note" id="why"></div>
+  </div>
+
+  <div class="card">
+    <h2>What it does across nine monthly snapshots it never trained on</h2>
+    <div id="results" class="note">loading results...</div>
+  </div>
+
+  <div class="card">
+    <h2>What it is not</h2>
+    <p class="note">Repeat customers only: a customer with one order who never returns was a one-off buyer, not a churn problem, and including them pushed the base rate to 61% and made the question trivial. The label is "no order in the 90 days after the snapshot", so a customer on holiday counts as churned. Features come only from rows before the snapshot, and a test checks that.</p>
+  </div>
+
+  <footer>Built by Fahmy Waleed, from scratch · <a href="https://www.linkedin.com/in/fahmy-waleed/">LinkedIn</a> · <a href="https://github.com/Fahm12">GitHub</a></footer>
+</main>
+<script>
+let MODEL = null, RESULTS = null;
+
+function score() {
+  if (!MODEL) return;
+  let z = MODEL.intercept;
+  MODEL.features.forEach(function (name, i) {
+    const raw = parseFloat(document.getElementById(name).value);
+    const v = isNaN(raw) ? 0 : raw;
+    z += ((v - MODEL.mean[i]) / MODEL.scale[i]) * MODEL.coef[i];
+  });
+  const p = 1 / (1 + Math.exp(-z));
+  const el = document.getElementById('prob');
+  el.textContent = (p * 100).toFixed(0) + '%';
+  el.className = 'prob ' + (p >= (RESULTS ? RESULTS.mean_churn_rate : 0.47) ? 'high' : 'low');
+  const base = RESULTS ? (RESULTS.mean_churn_rate * 100).toFixed(0) : '47';
+  document.getElementById('compare').textContent =
+    'chance of no order in the next 90 days, against ' + base + '% of these customers who actually did';
+}
+
+function showResults(r) {
+  const rows = [
+    ['sort by days since last order (the rule)', r.rule_recency.auc, r.rule_recency.precision_at_10pct],
+    ['logistic regression, 12 features', r.logistic.auc, r.logistic.precision_at_10pct],
+    ['gradient boosting, same features', r.boosting.auc, r.boosting.precision_at_10pct]
+  ];
+  let html = '<table><thead><tr><th>model</th><th>AUC</th><th>precision in the top 10% of the list</th></tr></thead><tbody>';
+  rows.forEach(function (row) {
+    html += '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + (row[2] * 100).toFixed(1) + '%</td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<p class="note">' + r.test_snapshots + ' monthly snapshots after ' + r.split + ', ' +
+    r.test_rows.toLocaleString() + ' customer-months, ' + (r.mean_churn_rate * 100).toFixed(1) +
+    '% of them churned. Two lists, two decisions: the risk list puts ' +
+    (r.mean_value_share_in_top_10pct * 100).toFixed(1) + '% of the money that walks away in its top 10%, ' +
+    'because the riskiest customers are the small ones. Ranking by risk times spend instead catches ' +
+    (r.mean_loss_share_in_top_10pct * 100).toFixed(1) + '% of that money, at ' +
+    (r.mean_loss_precision_at_10pct * 100).toFixed(1) + '% precision.</p>';
+  document.getElementById('results').innerHTML = html;
+}
+
+Promise.all([fetch('model.json').then(function (r) { return r.json(); }),
+             fetch('results.json').then(function (r) { return r.json(); })])
+  .then(function (out) { MODEL = out[0]; RESULTS = out[1]; showResults(RESULTS); score(); })
+  .catch(function () { document.getElementById('results').textContent = 'could not load model.json'; });
+
+MODEL_FEATURES_FALLBACK = null;
+document.querySelectorAll('input').forEach(function (input) { input.addEventListener('input', score); });
+</script>
+</body>
+</html>
